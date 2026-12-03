@@ -1,0 +1,141 @@
+\documentclass[a4paper,12pt]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{helvet} % Fonte sans-serif limpa e moderna
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% Cores principais da capa azul (FCT / Uni-CV)
+\definecolor{azulTitulo}{RGB}{0, 46, 109}
+\definecolor{fundoAzul}{RGB}{15, 75, 165}
+\definecolor{textoCinza}{RGB}{80, 82, 85}
+\definecolor{textoEscuro}{RGB}{40, 40, 45}
+
+% Fill in the project-specific fields below. Keep cover free of decorative imagery.
+\newcommand{\Instituicao}{UniCV}
+\newcommand{\Titulo}{TÍTULO DA DISSERTAÇÃO}
+\newcommand{\SubTitulo}{SUBTÍTULO}
+\newcommand{\Autor}{Nome do Autor}
+\newcommand{\Orientador}{Nome do Orientador}
+\newcommand{\UnidadeAcademica}{Faculdade de Ciências Sociais, Humanas e Artes}
+\newcommand{\Curso}{Mestrado em Jornalismo e Comunicação Multimédia}
+\newcommand{\Disciplina}{Nome da Disciplina}
+\newcommand{\Local}{Praia}
+\newcommand{\anoatual}{\the\year}
+
+\newcommand{\mesextenso}{%
+    \ifcase\month\or
+        JANEIRO\or FEVEREIRO\or MARÇO\or ABRIL\or MAIO\or JUNHO\or
+        JULHO\or AGOSTO\or SETEMBRO\or OUTUBRO\or NOVEMBRO\or DEZEMBRO%
+    \fi
+}
+
+\newcommand{\mesano}{\mesextenso\ DE \anoatual}
+
+
+\begin{document}
+
+\begin{titlepage}
+    % --- IMAGEM DE FUNDO ---
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south, inner sep=0pt] at (current page.south) {
+            \includegraphics[width=\paperwidth]{resources/titlepage-bg.png}
+        };
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.8cm}
+
+    % --- CABEÇALHO: LOGOTIPO + IDENTIFICAÇÃO DO CURSO ---
+    \begin{minipage}{\textwidth}
+        \centering
+        \includegraphics[height=1.6cm]{resources/logo-unicv-fcsha.png}\hspace{0.4cm}%
+        \begin{minipage}[b]{8.2cm}
+            \raggedright
+            {\fontsize{8}{10}\selectfont\color{textoCinza} UNIVERSIDADE DE CABO VERDE\par}
+                {\fontsize{8.5}{12}\selectfont\bfseries\color{textoCinza}\MakeUppercase\UnidadeAcademica\par}
+            {\fontsize{8.5}{11}\selectfont\bfseries\color{textoCinza}\Curso\par}
+        \end{minipage}
+    \end{minipage}
+
+    \vspace{3.4cm}
+
+    % --- TÍTULO E SUBTÍTULO ---
+    {\fontsize{22}{26}\selectfont\bfseries\color{azulTitulo}\Titulo\par}
+    \vspace{0.25cm}
+    {\fontsize{15}{19}\selectfont\color{textoEscuro}\SubTitulo\par}
+
+    \vspace{2.3cm}
+
+    % --- AUTOR E ORIENTADOR ---
+    {\fontsize{14.5}{18}\selectfont\bfseries\color{textoEscuro}\Autor\par}
+    \vspace{0.25cm}
+    {\fontsize{10.5}{14}\selectfont\color{textoEscuro} Orientador \textbar\ \Orientador\par}
+
+    % --- RODAPÉ (LOCAL E DATA SOBRE O FUNDO AZUL) ---
+    \vfill
+    {\fontsize{10.5}{13}\selectfont\bfseries\color{white}\MakeUppercase\Local, \mesano}
+    \vspace{0.5cm}
+
+\end{titlepage}
+\thispagestyle{empty}
+\cleardoublepage
+
+% Replace or remove optional front-matter sections as appropriate.
+\chapter*{Folha de rosto}
+\addcontentsline{toc}{chapter}{Folha de rosto}
+\Titulo\par
+\SubTitulo\par
+\Autor\par
+\Disciplina\par
+\UnidadeAcademica\par
+\Instituicao\par
+\Orientador\par
+\vspace{1em}
+Trabalho realizado no âmbito da unidade curricular de \Disciplina.
+\cleardoublepage
+
+\chapter*{Resumo}
+\addcontentsline{toc}{chapter}{Resumo}
+[Escrever um resumo com 100 a 250 palavras.]
+\par\medskip\noindent\textbf{Palavras-chave:} [Três a seis palavras-chave; separadas por ponto e vírgula]
+\cleardoublepage
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+[Write an English abstract of 100 to 250 words.]
+\par\medskip\noindent\textbf{Keywords:} [Three to six keywords; separated by semicolons]
+\cleardoublepage
+
+\tableofcontents
+\listoffigures
+\listoftables
+% Add \lstlistoflistings only when the document contains listings.
+\cleardoublepage
+
+\mainmatter
+% Chapters start on odd-numbered pages (openright); replace sample content.
+\chapter{Introdução}
+[Contextualização, problema, objetivos e organização do trabalho.]
+
+\chapter{Desenvolvimento}
+\section{Enquadramento}
+[Desenvolver o tema e citar fontes no formato autor-data, por exemplo \parencite{ipbeja_normas_trabalhos_2024}.]
+\section{Metodologia}
+[Descrever métodos, materiais e procedimentos.]
+\section{Resultados e discussão}
+[Apresentar resultados, tabelas e figuras devidamente identificadas e citadas no texto.]
+
+\chapter{Conclusão}
+[Resumir conclusões, limitações e trabalho futuro.]
+
+\backmatter
+\printbibliography[heading=bibintoc,title={Referências Bibliográficas}]
+% Optional: add glossary, appendices and annexes only when relevant.
+\end{document}
