@@ -3,13 +3,16 @@
 \usepackage[utf8]{inputenc}
 \usepackage[portuguese]{babel}
 \usepackage[T1]{fontenc}
-\usepackage{helvet} % Fonte sans-serif limpa e moderna
+\usepackage{helvet} 
 \renewcommand{\familydefault}{\sfdefault}
 
 \usepackage[margin=2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{csquotes}
+\usepackage[style=authoryear,backend=biber]{biblatex}
+\addbibresource{bibliography.bib}
 
 % Cores principais da capa azul (FCT / Uni-CV)
 \definecolor{azulTitulo}{RGB}{0, 46, 109}
@@ -17,7 +20,6 @@
 \definecolor{textoCinza}{RGB}{80, 82, 85}
 \definecolor{textoEscuro}{RGB}{40, 40, 45}
 
-% Fill in the project-specific fields below. Keep cover free of decorative imagery.
 \newcommand{\Instituicao}{UniCV}
 \newcommand{\Titulo}{TÍTULO DA DISSERTAÇÃO}
 \newcommand{\SubTitulo}{SUBTÍTULO}
@@ -87,7 +89,6 @@
 \thispagestyle{empty}
 \cleardoublepage
 
-% Replace or remove optional front-matter sections as appropriate.
 \chapter*{Folha de rosto}
 \addcontentsline{toc}{chapter}{Folha de rosto}
 \Titulo\par
@@ -119,23 +120,9 @@ Trabalho realizado no âmbito da unidade curricular de \Disciplina.
 % Add \lstlistoflistings only when the document contains listings.
 \cleardoublepage
 
-\mainmatter
-% Chapters start on odd-numbered pages (openright); replace sample content.
-\chapter{Introdução}
-[Contextualização, problema, objetivos e organização do trabalho.]
+\include{body.tex}
 
-\chapter{Desenvolvimento}
-\section{Enquadramento}
-[Desenvolver o tema e citar fontes no formato autor-data, por exemplo \parencite{ipbeja_normas_trabalhos_2024}.]
-\section{Metodologia}
-[Descrever métodos, materiais e procedimentos.]
-\section{Resultados e discussão}
-[Apresentar resultados, tabelas e figuras devidamente identificadas e citadas no texto.]
-
-\chapter{Conclusão}
-[Resumir conclusões, limitações e trabalho futuro.]
-
-\backmatter
+\cleardoublepage
 \printbibliography[heading=bibintoc,title={Referências Bibliográficas}]
 % Optional: add glossary, appendices and annexes only when relevant.
 \end{document}
